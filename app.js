@@ -225,7 +225,7 @@
     var p = C.pillars[curPillar];
     var root = $("#pillar-root");
     var html = '<div class="hero-card"><div class="h-art">' + window.ART.get(p.hero) +
-      '<img class="h-cover" src="assets/illu/rukn-' + p.id + '.webp" alt="" onload="this.parentNode.classList.add(\'covered\')" onerror="this.remove()">' +
+      '<img class="h-cover" src="assets/illu/rukn-' + p.id + '.webp" alt="" decoding="async" onload="this.parentNode.classList.add(\'covered\')" onerror="this.remove()">' +
       '<img class="h-kid" src="assets/ray-kid.webp" alt="">' + "</div>" +
       "<h3>" + p.name + "</h3><p>" + (p.intro || p.sub) + "</p></div>";
     html += '<div id="pillar-body"></div>';
@@ -431,6 +431,71 @@
   }
 
   /* ---------- الخطوات ---------- */
+  /* ملفات -c موجودة لثلاث خطوات بس؛ الباقي كان بيتبعت 404 مع كل خطوة */
+  var HAS_C = { "salah-11": 1, "hajj-02": 1, "hajj-05": 1 };
+  var PF = [], PFQ = [], PFLIVE = 0, PFSTART = false, PFDONE = 0, PFFAIL = 0;
+  function slotUrls(items, group, n) {
+    var id = group + "-" + (n + 1 < 10 ? "0" : "") + (n + 1);
+    var urls = ["assets/illu/" + id + ".webp"];
+    if (!items[n].still) urls.push("assets/illu/" + id + "-b.webp");
+    return urls;
+  }
+  /* صور خطوات الركن بتتحمّل في الخلفية أول ما الركن يفتح، واحدة ورا التانية بهدوء،
+     عشان لما الطفل يدوس على أي خطوة الصورة تكون جاهزة وتظهر في نفس اللحظة */
+  function urlsOf(items, group) {
+    var out = [];
+    for (var n = 0; n < items.length; n++) {
+      var us = slotUrls(items, group, n);
+      for (var k = 0; k < us.length; k++) out.push(us[k]);
+    }
+    return out;
+  }
+  function warmViaSW(urls) {
+    if (!("serviceWorker" in navigator)) { PFQ = PFQ.concat(urls); schedulePump(); return; }
+    navigator.serviceWorker.ready.then(function (reg) {
+      var w = reg.active || navigator.serviceWorker.controller;
+      if (w) { w.postMessage({ warm: urls }); return; }
+      PFQ = PFQ.concat(urls); schedulePump();
+    }).catch(function () {});
+  }
+  function prefetchGroup(items, group) {
+    for (var n = 0; n < items.length; n++) {
+      var us = slotUrls(items, group, n);
+      for (var k = 0; k < us.length; k++) if (PFQ.indexOf(us[k]) < 0) PFQ.push(us[k]);
+    }
+    warmViaSW(urlsOf(items, group));
+  }
+  function prefetchStep(items, group, n) {
+    if (n >= items.length) return;
+    slotUrls(items, group, n).forEach(function (u) { if (PFQ.indexOf(u) < 0) PFQ.unshift(u); });
+    pump();
+  }
+  function pump() {
+    window.__pf = { q: PFQ.length, live: PFLIVE, done: PFDONE, fail: PFFAIL };
+    while (PFLIVE < 8 && PFQ.length) {
+      (function (u) {
+        PFLIVE++;
+        var fin = false;
+        var t0 = (window.performance || Date).now();
+        var done = function (okb) {
+          if (fin) return;
+          fin = true;
+          if (okb) PFDONE++; else PFFAIL++;
+          window.__pfLast = u.split("/").pop() + " " + Math.round(((window.performance || Date).now()) - t0) + "ms";
+          PFLIVE--;
+          setTimeout(pump, 10);
+        };
+        fetch(u, { cache: "force-cache" }).then(function (r) { return r.ok ? r.blob() : null; })
+          .then(function (b) { if (b) { var im = new Image(); im.decoding = "async"; im.src = u; PF.push(im); done(true); } else { done(false); } })
+          .catch(function () { done(false); });
+      })(PFQ.shift());
+    }
+  }
+  function schedulePump() {
+    if (PFSTART) return;
+    PFSTART = true;
+    setTimeout(pump, 120);
+  }
   var STEP_SHORT = {
     "تكبيرة الإحرام": "الإحرام",
     "دعاء الاستفتاح": "الاستفتاح",
@@ -448,6 +513,7 @@
   };
   function initWizard(w, items, group, key) {
     if (!w) return;
+    prefetchGroup(items, group);
     var i = 0, iv = null, pv = null, poseIdx = 0;
     var stage = $(".wz-stage", w), dots = $(".wz-dots", w), card = $(".wz-card", w), nav = $(".wz-nav", w);
     function paint() {
@@ -464,11 +530,12 @@
       }
       stage.innerHTML = '<div class="wz-illu' + (drops ? " wet" : "") + '">' +
         '<span class="wz-illu-no">' + ar(i + 1) + '</span>' +
-        '<img class="ill-a" src="assets/illu/' + slotId + '.webp" alt="" onload="this.parentNode.classList.add(\'has-img\')" onerror="this.remove()">' +
-        (it.still ? "" : '<img class="ill-b" src="assets/illu/' + slotId + '-b.webp" alt="" onerror="this.remove()">' +
-        '<img class="ill-c" src="assets/illu/' + slotId + '-c.webp" alt="" onerror="this.remove()">') +
+        '<img class="ill-a" src="assets/illu/' + slotId + '.webp" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add(\'has-img\')" onerror="this.remove()">' +
+        (it.still ? "" : '<img class="ill-b" src="assets/illu/' + slotId + '-b.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' +
+        (HAS_C[slotId] ? '<img class="ill-c" src="assets/illu/' + slotId + '-c.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : "")) +
         (drops ? '<div class="drops" aria-hidden="true">' + drops + '</div>' : '') +
         "</div>";
+      prefetchStep(items, group, i + 1);
       dots.innerHTML = items.map(function (it, k) {
         var lb = (it && (it.title || it.t)) || "";
         lb = STEP_SHORT[lb] || lb;
@@ -487,11 +554,12 @@
         var box = stage.querySelector(".wz-illu");
         var b = stage.querySelector(".ill-b"), c = stage.querySelector(".ill-c");
         if (!box || !b) return;
-        var tries = 0;
-        iv = setInterval(function () {
+        var tries = 0, done = false;
+        var tick = function () {
           tries++;
           var bOk = b.parentNode && b.complete && b.naturalWidth > 0;
           if (!bOk) { if (tries > 40) { clearInterval(iv); iv = null; } return; }
+          done = true;
           clearInterval(iv); iv = null;
           box.classList.add("two");
           var hasC = !!(c && c.parentNode && c.complete && c.naturalWidth > 0);
@@ -505,7 +573,9 @@
           };
           paint();
           pv = setInterval(function () { poseIdx++; paint(); }, isSalam ? 1800 : 1400);
-        }, 120);
+        };
+        tick();
+        if (!done) iv = setInterval(tick, 120);
       })();
       var badge = "";
       if (it.badge) {
