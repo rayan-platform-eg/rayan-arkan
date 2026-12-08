@@ -1,7 +1,7 @@
-var CACHE = "rayan-arkan-v83";
+var CACHE = "rayan-arkan-v84";
 var SHELL = [
-  "./", "index.html", "style.css?v=83", "theme.js?v=83", "art.js?v=83", "art2.js?v=83",
-  "content.js?v=83", "extras.js?v=83", "app.js?v=83",
+  "./", "index.html", "style.css?v=84", "theme.js?v=84", "art.js?v=84", "art2.js?v=84",
+  "content.js?v=84", "extras.js?v=84", "app.js?v=84",
   "assets/ray-kid.webp", "manifest.webmanifest",
   "fonts/ui-arabic.woff2", "fonts/amiri-quran.woff2",
   "assets/sfx/applause.mp3", "assets/sfx/praise-1.mp3", "assets/sfx/praise-2.mp3", "assets/sfx/praise-3.mp3",

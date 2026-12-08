@@ -201,12 +201,30 @@
       kid({ x: 92, y: 214, s: 1.1, pose: "give", cloth: "#ffffff", cloth2: "#e6e6ee", cap: "#ffffff" }) +
       sun(330, 44, 16));
   };
+  /* مقص مفتوح ناحية الراس + شعر بيتحلق وبيقع */
+  function halqScissors(x, y, s, rot) {
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ") scale(" + s + ')">' +
+      '<path d="M0 0-26-11" stroke="#9fb0b8" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M0 0-26 11" stroke="#9fb0b8" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M0 0 12-12" stroke="#9fb0b8" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M0 0 12 12" stroke="#9fb0b8" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="16" cy="-16" r="6.5" fill="none" stroke="#9fb0b8" stroke-width="4"/>' +
+      '<circle cx="16" cy="16" r="6.5" fill="none" stroke="#9fb0b8" stroke-width="4"/>' +
+      '<circle cx="0" cy="0" r="3" fill="#8b9ca4"/></g>';
+  }
+  function hairLock(x, y, s, rot) {
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ") scale(" + s + ')" fill="#2a1a12">' +
+      '<path d="M0 0q7-5 13 0q-6 6-13 0Z"/></g>';
+  }
   H.halq = function () {
     return wrap(scene("", "#eaf7f0", "#fbfdf8", 182, "#d7ecdc", "#bfe0c6") +
-      '<g transform="translate(286 104)"><path d="M-18 10 18-10M-4 18 8-18" stroke="#9fb0b8" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle cx="-8" cy="14" r="6" fill="none" stroke="#9fb0b8" stroke-width="4"/><circle cx="14" cy="-8" r="6" fill="none" stroke="#9fb0b8" stroke-width="4"/></g>' +
-      kid({ x: 190, y: 214, s: 1.35, pose: "stand", cloth: "#ffffff", cloth2: "#e6e6ee", cap: "#ffffff" }) +
-      '<path d="M60 190q40-30 80-6" stroke="#8fd3a8" stroke-width="3" fill="none" stroke-dasharray="6 5"/>' +
+      kid({ x: 178, y: 220, s: 1.5, pose: "julus", keep: 1, cloth: "#ffffff", cloth2: "#e6e6ee" }) +
+      '<path d="M196 114q10-6 18 0" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      halqScissors(224, 120, .9, -12) +
+      hairLock(204, 148, 1.0, 20) + hairLock(212, 166, .9, -18) +
+      hairLock(196, 176, 1.05, 10) + hairLock(206, 192, .8, 30) +
+      hairLock(190, 142, .7, -8) +
+      '<path d="M250 96q12 12 4 28" stroke="#8fd3a8" stroke-width="3" fill="none" stroke-dasharray="6 5"/>' +
       star(120, 84, .7));
   };
   H.wada = function () {
