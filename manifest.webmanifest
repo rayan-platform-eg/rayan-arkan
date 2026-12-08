@@ -1,0 +1,19 @@
+{
+  "name": "الريان أركان الإسلام",
+  "short_name": "أركان الإسلام",
+  "description": "أركان الإسلام الخمسة للأطفال: شرح بسيط بالعامية المصرية، رسومات ملونة، وفيديوهات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9ef",
+  "theme_color": "#0f7d8c",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

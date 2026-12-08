@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الريان أركان الإسلام — أركان الإسلام للأطفال</title>
+<meta name="description" content="الريان أركان الإسلام: تطبيق للأطفال الصغار بيتعلموا فيه أركان الإسلام الخمسة — الشهادتان، الصلاة، الزكاة، الصيام، الحج — بشرح بسيط بالعامية المصرية، رسومات ملونة، وفيديوهات.">
+<meta name="theme-color" content="#0f7d8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="الريان أركان الإسلام">
+<link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="الريان أركان الإسلام">
+  <meta property="og:title" content="الريان أركان الإسلام">
+  <meta property="og:description" content="أركان الإسلام الخمسة للأطفال: شرح بسيط بالعامية المصرية، رسومات ملونة، صوت، وفيديوهات.">
+  <meta property="og:url" content="https://rayan-arkan.surge.sh/">
+  <meta property="og:image" content="https://rayan-arkan.surge.sh/og-image.png">
+  <meta property="og:image:secure_url" content="https://rayan-arkan.surge.sh/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="الريان أركان الإسلام">
+  <meta property="og:locale" content="ar_EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rayan-arkan.surge.sh/og-image.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الريان أركان الإسلام">
+<meta property="og:title" content="الريان أركان الإسلام — أركان الإسلام للأطفال">
+<meta property="og:description" content="أركان الإسلام الخمسة للأطفال الصغار: شرح بسيط بالعامية، رسومات ملونة، وخطوات تفاعلية للوضوء والصلاة والحج.">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=83">
+<script src="theme.js?v=83"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen is-on" id="screen-home">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><defs><linearGradient id="bmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f0a12b"/></linearGradient></defs>
+            <path d="M24 4 30 15 42 17 33 26 35 38 24 32 13 38 15 26 6 17 18 15Z" fill="url(#bmG)"/></svg>
+        </div>
+        <div class="brand-txt">
+          <h1>الريان أركان الإسلام</h1>
+          <p class="tagline">أركان الإسلام الخمسة.. واحدة واحدة وبالحب</p>
+        </div>
+      </div>
+      <div class="star-pill" title="نجومك"><span aria-hidden="true">⭐</span><b id="stars-count">٠</b></div>
+    </header>
+
+    <div class="home-hero" id="home-hero"></div>
+
+    <h2 class="section-title">أركان الإسلام الخمسة</h2>
+    <div class="pillar-list" id="pillar-list"></div>
+
+    <div class="quick-row">
+      <button class="quick" id="btn-settings"><span aria-hidden="true">⚙️</span><span>الإعدادات</span></button>
+      <button class="quick" id="btn-parents"><span aria-hidden="true">👨‍👩‍👧</span><span>لولي الأمر</span></button>
+    </div>
+    <p class="foot-note">بدون إعلانات · يفتح من غير إنترنت بعد أول مرة</p>
+  </section>
+
+  <!-- ================= PILLAR ================= -->
+  <section class="screen" id="screen-pillar">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2 id="pillar-title">الركن</h2>
+      <span class="sub-count" id="pillar-count"></span>
+    </header>
+    <div id="pillar-root" class="pillar-root"></div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="screen" id="screen-settings">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>الإعدادات</h2>
+      <span class="sub-count"></span>
+    </header>
+    <div id="settings-root" class="pillar-root"></div>
+  </section>
+
+  <!-- ================= PARENTS ================= -->
+  <section class="screen" id="screen-parents">
+    <header class="subbar">
+      <button class="btn-icon" data-back aria-label="رجوع">→</button>
+      <h2>لولي الأمر</h2>
+      <span class="sub-count"></span>
+    </header>
+    <div id="parents-root" class="pillar-root"></div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="art.js?v=83"></script>
+<script src="art2.js?v=83"></script>
+<script src="content.js?v=83"></script>
+<script src="extras.js?v=83"></script>
+  <script src="app.js?v=83"></script>
+</body>
+</html>
